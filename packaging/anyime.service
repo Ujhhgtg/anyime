@@ -1,0 +1,9 @@
+[Unit]
+Description=AnyIME input method daemon
+
+[Service]
+ExecStart=/usr/bin/anyime-daemon serve
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,18 @@
+[package]
+name = "anyime-engine-wetype"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyime-core.workspace = true
+cityhasher = { version = "0.1", default-features = false }
+half = "2"
+hex = "0.4"
+openssl = "0.10"
+prost = "0.14"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-native-roots"] }
+serde.workspace = true
+serde_json.workspace = true
+snap = "1"
+uuid = { version = "1", features = ["v4"] }

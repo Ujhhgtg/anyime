@@ -1,0 +1,8 @@
+[toolchain]
+cxx = "clang++"
+ld = "lld"
+stdlib = "libstdc++"
+
+[build]
+options = ["-Wall", "-Wextra", "-Wpedantic", "-Wshadow", "-fstack-protector-strong"]
+linker-options = ["-Wl,-z,relro,-z,now", "-Wl,--as-needed"]

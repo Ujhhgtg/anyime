@@ -1,0 +1,23 @@
+[package]
+name = "anyime-fcitx5"
+version = "0.1.0"
+standard = "c++23"
+
+[lib]
+name = "anyime-fcitx5"
+module = "anyime.fcitx"
+kind = "shared"
+artifact = "anyime"
+sources = ["frontend/fcitx5/addon.cppm", "frontend/fcitx5/socket.cppm"]
+
+[external-dependencies.pkg-config.Fcitx5Core]
+module = "Fcitx5Core"
+version = ">= 5.1.9"
+
+[external-dependencies.pkg-config.nlohmann_json]
+module = "nlohmann_json"
+version = ">= 3.11"
+
+[profile.base]
+# Fcitx's public configuration templates contain throw expressions.
+exceptions = true
