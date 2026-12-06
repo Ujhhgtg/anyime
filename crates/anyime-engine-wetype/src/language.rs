@@ -40,6 +40,16 @@ impl LanguageModel {
             backoff + prob
         })
     }
+
+    // Native WeType BOS scoring uses bigram("<s>", w) when present, else backoff("<s>") + unigram(w).
+    pub fn bos_transition(&self, word: &str, fallback_unigram: f64) -> f64 {
+        if let Some(bos) = self.bigram("<s>", word) {
+            return bos;
+        }
+        let backoff = self.unigram("<s>").map_or(-0.009_941_1, |(_, b)| b);
+        let uni = self.unigram(word).map_or(fallback_unigram, |(p, _)| p);
+        backoff + uni
+    }
 }
 
 fn read_half(row: &[u8], offset: usize) -> Option<f64> {

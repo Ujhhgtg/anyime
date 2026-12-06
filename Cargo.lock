@@ -92,6 +92,7 @@ dependencies = [
  "cityhasher",
  "half",
  "hex",
+ "libc",
  "openssl",
  "prost",
  "reqwest",

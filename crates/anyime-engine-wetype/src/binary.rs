@@ -12,6 +12,10 @@ pub fn u32_at(data: &[u8], pos: usize) -> Option<u32> {
     Some(u32::from_le_bytes(data.get(pos..)?.first_chunk().copied()?))
 }
 
+pub fn u64_at(data: &[u8], pos: usize) -> Option<u64> {
+    Some(u64::from_le_bytes(data.get(pos..)?.first_chunk().copied()?))
+}
+
 pub struct Reader<'a>(&'a [u8]);
 
 impl<'a> Reader<'a> {

@@ -9,7 +9,7 @@ use std::{
 use clap::Parser;
 use zip::ZipArchive;
 
-const ASSETS: [&str; 7] = [
+const ASSETS: [&str; 12] = [
     "bwcn.bin",
     "prism_v2.bin",
     "lmcn.bin",
@@ -17,6 +17,11 @@ const ASSETS: [&str; 7] = [
     "md.bin",
     "mdltr.bin",
     "hp_base.bin",
+    "bccn.bin",
+    "bwcnen.bin",
+    "wkvc2e.bin",
+    "ap.bin",
+    "pcc.bin",
 ];
 
 const APK_ASSET_PREFIX: &str = "assets/config/beta";
